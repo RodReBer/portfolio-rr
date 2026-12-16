@@ -2,5 +2,16 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Buscadores y asistentes de IA: permitidos a propósito (GEO).
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
 Sitemap: https://rodrigorey.info/sitemap-index.xml
-Host: rodrigorey.info

@@ -19,19 +19,22 @@ const adjacent = getAdjacentProjects(lang, project.slug);
 const alternateLang: Lang = lang === "es" ? "en" : "es";
 const canonicalPath = project.href;
 const alternatePath = getRelativeLocaleUrl(alternateLang, `projects/${project.slug}`);
-const pageTitle = `${project.title} — Rodrigo Rey`;
+// El título deja claro que es un caso de estudio del desarrollador, para no
+// competir en Google con el sitio del propio cliente por su marca.
+const pageTitle = lang === "es"
+  ? `${project.title}: caso de desarrollo web — Rodrigo Rey`
+  : `${project.title}: web development case study — Rodrigo Rey`;
+const pageDescription = project.context
+  ? `${project.summary} ${lang === "es" ? "Desarrollado por Rodrigo Rey." : "Built by Rodrigo Rey."}`
+  : `${project.summary} ${lang === "es" ? "Caso de estudio de Rodrigo Rey, desarrollador web en Montevideo." : "Case study by Rodrigo Rey, web developer in Montevideo."}`;
 const backHref = `${getRelativeLocaleUrl(lang)}#projects`;
 const site = Astro.site ?? new URL("https://rodrigorey.info");
 const pageUrl = new URL(canonicalPath, site).toString();
 const homeUrl = new URL(getRelativeLocaleUrl(lang), site).toString();
 // Tarjeta para compartir generada por `pnpm generate:og`.
 const shareImage = `/og/projects/${project.slug}-${lang}.png`;
-const author = {
-  "@type": "Person",
-  "@id": new URL("/#person", site).toString(),
-  name: "Rodrigo Rey",
-  url: homeUrl,
-};
+// La Person completa la agrega Layout al @graph; acá sólo se referencia.
+const author = { "@id": new URL("/#person", site).toString() };
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -39,26 +42,29 @@ const structuredData = {
       "@type": "WebPage",
       "@id": pageUrl,
       name: pageTitle,
-      description: project.summary,
+      description: pageDescription,
       url: pageUrl,
       inLanguage: lang === "es" ? "es-UY" : "en-US",
       primaryImageOfPage: new URL(project.image, site).toString(),
       isPartOf: { "@id": new URL("/#website", site).toString() },
+      about: { "@id": `${pageUrl}#work` },
+      author: author,
       mainEntity: {
-        "@type": "CreativeWork",
+        "@type": "WebSite",
+        "@id": `${pageUrl}#work`,
         name: project.title,
         description: project.context ?? project.summary,
         url: project.website,
         image: new URL(project.image, site).toString(),
         creator: author,
+        sourceOrganization: { "@type": "Organization", name: project.title, url: project.website },
         ...(project.stack?.length ? { keywords: project.stack.join(", ") } : {}),
       },
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Rodrigo Rey", item: homeUrl },
-          { "@type": "ListItem", position: 2, name: copy.projects.title, item: `${homeUrl}#projects` },
-          { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+          { "@type": "ListItem", position: 2, name: project.title, item: pageUrl },
         ],
       },
     },
@@ -69,7 +75,7 @@ const structuredData = {
 <Layout
   lang={lang}
   title={pageTitle}
-  description={project.summary}
+  description={pageDescription}
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
   pageType="article"
@@ -123,6 +129,8 @@ const structuredData = {
       <figure class="project-image-frame">
         <img
           src={project.image}
+          srcset={`${project.image.replace(".webp", "-640.webp")} 640w, ${project.image.replace(".webp", "-960.webp")} 960w, ${project.image} 1280w`}
+          sizes="(min-width: 1280px) 1280px, 100vw"
           alt={`${copy.projectDetail.imageAlt}: ${project.title}`}
           width="1280"
           height="720"
@@ -174,7 +182,7 @@ const structuredData = {
           <nav class="project-pagination" aria-label={copy.projects.title}>
             <a href={adjacent.previous.href} rel="prev">
               <img
-                src={adjacent.previous.image}
+                src={adjacent.previous.image.replace(".webp", "-640.webp")}
                 alt=""
                 width="320"
                 height="180"
@@ -195,7 +203,7 @@ const structuredData = {
 
             <a href={adjacent.next.href} rel="next">
               <img
-                src={adjacent.next.image}
+                src={adjacent.next.image.replace(".webp", "-640.webp")}
                 alt=""
                 width="320"
                 height="180"

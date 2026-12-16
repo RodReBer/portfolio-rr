@@ -7,7 +7,12 @@ const preferredLang = resolvePreferredLang(
   Astro.cookies.get("portfolio_lang")?.value,
   Astro.request.headers.get("accept-language"),
 );
-const response = Astro.redirect(`/${preferredLang}/${Astro.url.search}`, 302);
+// 301 y no 302: con un 302 Google se quedaba con `/` como canónica de `/es/`
+// (Search Console: "Google eligió otra canónica"), y el hreflang apuntaba a una
+// URL que no era la indexada. Con 301 consolida en `/es/` y `/en/`.
+// `no-store` evita que el navegador cachee la redirección, así el cambio de
+// idioma por cookie sigue funcionando.
+const response = Astro.redirect(`/${preferredLang}/${Astro.url.search}`, 301);
 
 response.headers.set("Cache-Control", "private, no-store");
 response.headers.set("Vary", "Cookie, Accept-Language");

@@ -164,7 +164,7 @@ export const SITE_COPY: Readonly<Record<Lang, SiteCopy>> = {
     meta: {
       title: "Rodrigo Rey — Desarrollador web en Montevideo, Uruguay",
       description:
-        "Portfolio de Rodrigo Rey, desarrollador web y de software con más de 4 años de experiencia creando aplicaciones digitales.",
+        "Rodrigo Rey, desarrollador web fullstack en Montevideo, Uruguay. Sitios y aplicaciones a medida con TypeScript, React, Astro y Next.js para empresas e instituciones.",
     },
     nav: [
       { id: "projects", label: "Proyectos", href: "#projects" },
@@ -338,7 +338,7 @@ export const SITE_COPY: Readonly<Record<Lang, SiteCopy>> = {
     meta: {
       title: "Rodrigo Rey — Web developer in Montevideo, Uruguay",
       description:
-        "Portfolio of Rodrigo Rey, a web and software developer with 4+ years of experience creating digital applications.",
+        "Rodrigo Rey, fullstack web developer in Montevideo, Uruguay. Custom websites and apps built with TypeScript, React, Astro and Next.js for companies and institutions.",
     },
     nav: [
       { id: "projects", label: "Projects", href: "#projects" },
@@ -519,18 +519,33 @@ export const PROJECTS: readonly ProjectDefinition[] = [
     website: "https://capdi.com.uy",
     brand: "Capdi",
     brandSecondary: "",
+    stack: ["React", "Vite", "Node.js", "Express", "Firebase", "GSAP", "Resend"],
     content: {
       es: {
         title: "Capdi",
         summary:
           "Sitio para una escuela taller dirigida a jóvenes y adultos con capacidades diferentes.",
-        features: ["Presentación institucional de la escuela taller y su propósito."],
+        features: [
+          "Presentación institucional de la escuela taller y su propósito.",
+          "Páginas de talleres, servicios, sedes, convenios y novedades.",
+          "Formularios de inscripción y contacto con envío de correos.",
+          "Panel de administración para publicar novedades.",
+        ],
+        context:
+          "Sitio de CAPDI en capdi.com.uy, hecho con React y Vite. Un servidor de Node con Express sirve el sitio y la API de los formularios, que envía los correos con Resend. Cada página se genera como HTML propio para que Google la pueda leer e indexar.",
       },
       en: {
         title: "Capdi",
         summary:
           "Website for a workshop school serving young people and adults with different abilities.",
-        features: ["Institutional presentation of the workshop school and its purpose."],
+        features: [
+          "Institutional presentation of the workshop school and its purpose.",
+          "Pages for workshops, services, locations, agreements and news.",
+          "Enrollment and contact forms with email delivery.",
+          "Admin panel for publishing news.",
+        ],
+        context:
+          "CAPDI's website at capdi.com.uy, built with React and Vite. A Node.js and Express server serves the site and the forms API, which sends email through Resend. Every page is generated as its own HTML so Google can read and index it.",
       },
     },
   },
@@ -542,6 +557,7 @@ export const PROJECTS: readonly ProjectDefinition[] = [
     website: "https://reinareyes.edu.uy",
     brand: "Colegio y Liceo",
     brandSecondary: "Reina Reyes",
+    stack: ["React", "Vite", "Tailwind CSS", "React Router", "Firebase", "Docker"],
     content: {
       es: {
         title: "Colegio y Liceo Reina Reyes",
@@ -551,7 +567,10 @@ export const PROJECTS: readonly ProjectDefinition[] = [
           "Inscripción de alumnos.",
           "Publicación de oportunidades laborales.",
           "Información para mantener conectada a la comunidad educativa.",
+          "Secciones de niveles, deportes, colonia de verano, viajes y novedades.",
         ],
+        context:
+          "Sitio del Colegio y Liceo Reina Reyes en reinareyes.edu.uy, hecho con React, Vite y Tailwind CSS. En el build se genera un HTML por página con su contenido, las imágenes optimizadas y el sitemap; se publica como imagen Docker.",
       },
       en: {
         title: "Colegio y Liceo Reina Reyes",
@@ -561,7 +580,10 @@ export const PROJECTS: readonly ProjectDefinition[] = [
           "Student enrollment.",
           "Job opportunity listings.",
           "Information that keeps the school community connected.",
+          "Sections for school levels, sports, summer camp, trips and news.",
         ],
+        context:
+          "Website of Colegio y Liceo Reina Reyes at reinareyes.edu.uy, built with React, Vite and Tailwind CSS. The build generates one HTML file per page with its content, optimized images and the sitemap; it ships as a Docker image.",
       },
     },
   },
@@ -573,6 +595,7 @@ export const PROJECTS: readonly ProjectDefinition[] = [
     website: "https://lerogosrl.com",
     brand: "Lerogo",
     brandSecondary: "SRL",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "Firebase", "Mailgun"],
     content: {
       es: {
         title: "Lerogo",
@@ -581,7 +604,11 @@ export const PROJECTS: readonly ProjectDefinition[] = [
         features: [
           "Galería de proyectos de construcción realizados.",
           "Presentación de los servicios de la empresa.",
+          "Blog y páginas de la empresa y de contacto.",
+          "Panel de administración para cargar las obras realizadas.",
         ],
+        context:
+          "Sitio de Lerogo SRL, empresa constructora, en lerogosrl.com. Está hecho con Next.js y TypeScript, con el contenido en Firebase y un panel de administración para que la empresa sume sus obras.",
       },
       en: {
         title: "Lerogo",
@@ -590,7 +617,11 @@ export const PROJECTS: readonly ProjectDefinition[] = [
         features: [
           "Gallery of completed construction projects.",
           "Presentation of the company's services.",
+          "Blog plus company and contact pages.",
+          "Admin panel for adding completed projects.",
         ],
+        context:
+          "Website of Lerogo SRL, a construction company, at lerogosrl.com. Built with Next.js and TypeScript, with content stored in Firebase and an admin panel so the company can add its completed projects.",
       },
     },
   },

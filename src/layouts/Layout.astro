@@ -38,34 +38,70 @@ const isHome = canonicalPath === homePath || canonicalPath === `/${lang}`;
 const fontFaceCss = `@font-face{font-family:'Onest Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url('${onestLatinUrl}') format('woff2-variations')}`;
 const copy = getSiteCopy(lang);
 const personId = new URL("/#person", site).toString();
+const homeUrl = new URL(homePath, site).toString();
+// x-default: la versión en español (idioma por defecto). Antes apuntaba a `/`,
+// que es una redirección y no una página indexable.
+const xDefault = lang === "es" ? canonical : alternate;
+const currentRole = copy.experience.items.find((item) => item.endDate === null && item.company !== "Freelance");
 const person = {
   "@type": "Person",
   "@id": personId,
   name: "Rodrigo Rey",
-  url: new URL(homePath, site).toString(),
+  givenName: "Rodrigo",
+  familyName: "Rey",
+  url: homeUrl,
   image: new URL("/rodrigo-rey.jpg", site).toString(),
   jobTitle: lang === "es" ? "Desarrollador web y de software" : "Web and software developer",
   description: copy.meta.description,
+  email: "mailto:rodrigorey2005@gmail.com",
   address: { "@type": "PostalAddress", addressLocality: "Montevideo", addressCountry: "UY" },
+  nationality: { "@type": "Country", name: "Uruguay" },
+  knowsLanguage: ["es", "en"],
   knowsAbout: [...copy.about.primaryTechnologies, ...copy.about.moreTechnologies],
-  sameAs: ["https://github.com/RodReBer", "https://www.linkedin.com/in/rodrigorey2005/"],
+  hasOccupation: {
+    "@type": "Occupation",
+    name: lang === "es" ? "Desarrollador web fullstack" : "Fullstack web developer",
+    occupationLocation: { "@type": "City", name: "Montevideo" },
+    skills: copy.about.primaryTechnologies.join(", "),
+  },
+  ...(currentRole ? { worksFor: { "@type": "Organization", name: currentRole.company } } : {}),
+  sameAs: [
+    "https://github.com/RodReBer",
+    "https://www.linkedin.com/in/rodrigorey2005/",
+    "https://www.youtube.com/@rodrigorey9706",
+  ],
 };
-// Home: Person + WebSite. Las páginas de proyecto pasan su propio
-// structuredData y referencian a la persona por @id.
+// Home: ProfilePage (tipo que Google usa para páginas de perfil de una persona)
+// con la Person como entidad principal + WebSite. Las páginas de proyecto pasan
+// su propio structuredData y referencian a la persona por @id, así que la
+// entidad completa también va en su @graph.
 const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${canonical}#profile`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { "@id": new URL("/#website", site).toString() },
+      mainEntity: { "@id": personId },
+    },
     person,
     {
       "@type": "WebSite",
       "@id": new URL("/#website", site).toString(),
       url: site.toString(),
       name: "Rodrigo Rey",
-      inLanguage: lang === "es" ? "es-UY" : "en-US",
+      inLanguage: ["es", "en"],
       publisher: { "@id": personId },
     },
   ],
 };
+const pageSchema = structuredData
+  ? { ...structuredData, "@graph": [...((structuredData["@graph"] as unknown[]) ?? []), person] }
+  : homeSchema;
 ---
 
 <!doctype html>
@@ -76,15 +112,20 @@ const homeSchema = {
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#08090D" />
     <meta name="description" content={description} />
+    <meta name="author" content="Rodrigo Rey" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="preload" href={onestLatinUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <style is:inline set:html={fontFaceCss} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang === "es" ? "en" : "es"} href={alternate} />
     <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={new URL("/", site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
     <meta property="og:locale" content={lang === "es" ? "es_UY" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_UY"} />
+    <meta property="og:site_name" content="Rodrigo Rey" />
     <meta property="og:type" content={pageType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -96,8 +137,9 @@ const homeSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData ?? homeSchema).replace(/</g, "\\u003c")} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema).replace(/</g, "\\u003c")} />
     <ClientRouter />
     <title>{title}</title>
 

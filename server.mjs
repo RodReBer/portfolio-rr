@@ -18,6 +18,16 @@ const SECURITY_HEADERS = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
+function trailingSlashRedirect(req) {
+  if (req.method !== "GET" && req.method !== "HEAD") return null;
+  const url = new URL(req.url ?? "/", "http://localhost");
+  const { pathname } = url;
+  if (pathname.endsWith("/") || pathname.startsWith("/api/") || pathname.startsWith("/_")) return null;
+  const lastSegment = pathname.slice(pathname.lastIndexOf("/") + 1);
+  if (lastSegment.includes(".")) return null;
+  return `${pathname}/${url.search}`;
+}
+
 const port = Number(process.env.PORT ?? 8080);
 const host = process.env.HOST ?? "0.0.0.0";
 
@@ -25,6 +35,15 @@ http
   .createServer((req, res) => {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
       res.setHeader(name, value);
+    }
+    // Una sola URL por página: `/es` y `/es/projects/capdi` respondían 200 igual
+    // que con barra final. Redirigimos a la versión con barra (la canónica y la
+    // del sitemap). Quedan afuera la API y los archivos con extensión.
+    const target = trailingSlashRedirect(req);
+    if (target) {
+      res.writeHead(301, { Location: target, "Cache-Control": "public, max-age=3600" });
+      res.end();
+      return;
     }
     handler(req, res);
   })
