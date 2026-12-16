@@ -58,7 +58,7 @@ const anchorFor = (id: string) => isHome ? `#${id}` : `${homePath}#${id}`;
         href={alternatePath}
         lang={lang === "es" ? "en" : "es"}
         hreflang={lang === "es" ? "en" : "es"}
-        aria-label={siteCopy.language.switchTo}
+        aria-label={`${lang === "es" ? "EN" : "ES"} — ${siteCopy.language.switchTo}`}
         data-language-target={lang === "es" ? "en" : "es"}
       >
         <span aria-hidden="true">{lang === "es" ? "EN" : "ES"}</span>

@@ -129,6 +129,8 @@ const structuredData = {
       <figure class="project-image-frame">
         <img
           src={project.image}
+          srcset={`${project.image.replace(".webp", "-640.webp")} 640w, ${project.image.replace(".webp", "-960.webp")} 960w, ${project.image} 1280w`}
+          sizes="(min-width: 1280px) 1280px, 100vw"
           alt={`${copy.projectDetail.imageAlt}: ${project.title}`}
           width="1280"
           height="720"
@@ -180,7 +182,7 @@ const structuredData = {
           <nav class="project-pagination" aria-label={copy.projects.title}>
             <a href={adjacent.previous.href} rel="prev">
               <img
-                src={adjacent.previous.image}
+                src={adjacent.previous.image.replace(".webp", "-640.webp")}
                 alt=""
                 width="320"
                 height="180"
@@ -201,7 +203,7 @@ const structuredData = {
 
             <a href={adjacent.next.href} rel="next">
               <img
-                src={adjacent.next.image}
+                src={adjacent.next.image.replace(".webp", "-640.webp")}
                 alt=""
                 width="320"
                 height="180"

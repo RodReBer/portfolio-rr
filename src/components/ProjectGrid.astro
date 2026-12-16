@@ -39,6 +39,8 @@ const faceCells = Array.from({ length: 9 }, (_, index) => index);
       <a class="project-image-link" href={project.href} aria-label={`${copy.viewCaseStudy}: ${project.title}`}>
         <img
           src={project.image}
+          srcset={`${project.image.replace(".webp", "-640.webp")} 640w, ${project.image.replace(".webp", "-960.webp")} 960w, ${project.image} 1280w`}
+          sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
           width="960"
           height="540"
           loading="lazy"
@@ -54,7 +56,7 @@ const faceCells = Array.from({ length: 9 }, (_, index) => index);
           {faceCells.map((cell) => <i class:list={{ active: cell === 4 }}></i>)}
         </span>
         <div class="project-brand">
-          <img src={project.logo} width="40" height="40" loading="lazy" decoding="async" alt="" />
+          <img src={project.logo.replace(".webp", "-80.webp")} width="40" height="40" loading="lazy" decoding="async" alt="" />
           <span class="brand-sticker" aria-hidden="true"></span>
           <span>{project.brand}</span>
           {project.brandSecondary && (
