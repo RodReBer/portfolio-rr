@@ -183,7 +183,7 @@ const structuredData = {
             <a href={adjacent.previous.href} rel="prev">
               <img
                 src={adjacent.previous.image.replace(".webp", "-640.webp")}
-                alt=""
+                alt={`${copy.projectDetail.imageAlt}: ${adjacent.previous.title}`}
                 width="320"
                 height="180"
                 loading="lazy"
@@ -204,7 +204,7 @@ const structuredData = {
             <a href={adjacent.next.href} rel="next">
               <img
                 src={adjacent.next.image.replace(".webp", "-640.webp")}
-                alt=""
+                alt={`${copy.projectDetail.imageAlt}: ${adjacent.next.title}`}
                 width="320"
                 height="180"
                 loading="lazy"
