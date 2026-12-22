@@ -86,7 +86,7 @@ export function autoReplyEmail({
                   <a href="https://github.com/RodReBer" style="display:inline-block;background-color:#ffffff;color:#0f172a;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;padding:10px 20px;border:1px solid #e2e8f0;">GitHub</a>
                 </td>
                 <td>
-                  <a href="https://www.linkedin.com/in/rodrigo-rey-bereijo/" style="display:inline-block;background-color:#ffffff;color:#0f172a;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;padding:10px 20px;border:1px solid #e2e8f0;">LinkedIn</a>
+                  <a href="https://www.linkedin.com/in/rodrigorey2005/" style="display:inline-block;background-color:#ffffff;color:#0f172a;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;padding:10px 20px;border:1px solid #e2e8f0;">LinkedIn</a>
                 </td>
               </tr>
             </table>

@@ -157,7 +157,7 @@ export const POST: APIRoute = async ({ request }) => {
   // La respuesta de cortesía es best-effort: si falla, no cambia el éxito.
   try {
     const autoReply = await resend.emails.send({
-      from: "Rodrigo Rey <hola@rodrigorey.info>",
+      from: "Rodrigo Rey <rodrigo@rodrigorey.info>",
       to: [data.email],
       subject: `Re: ${data.subject}`,
       html: autoReplyEmail({ name: safe.name, subject: safe.subject, lang }),
