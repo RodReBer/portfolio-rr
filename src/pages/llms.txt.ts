@@ -25,7 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Tecnologías principales: ${es.about.primaryTechnologies.join(", ")}`,
     `- Otras tecnologías: ${es.about.moreTechnologies.join(", ")}`,
     "- Idiomas del sitio: español e inglés",
-    `- Contacto: formulario en ${abs("/es/#contact")} o rodrigorey2005@gmail.com`,
+    `- Contacto: formulario en ${abs("/es/#contact")} o rodrigo@rodrigorey.info`,
     "",
     "## Experiencia",
     "",
